@@ -1,51 +1,38 @@
 # IncluHub Dashboard
 
-A role-based operations dashboard for IncluHub's creative-education programme. It replaces scattered sheets and chats with one controlled workflow for students, educators, external members, and administrators.
+Role-based operations dashboard for IncluHub's creative-education programme. It supports administrator, educator, and student workflows for team assignment, programme stages, portfolio review, and studio activities.
 
-## What it covers
+## Features
 
-- Admin-created accounts and role-based dashboards.
-- Student teams, institute and educator assignments, and programme stages.
-- Portfolio submissions and educator/admin approvals.
-- Brand or creative projects, studio QR check-in, notifications, and activity records.
-
-## Core workflow
-
-```mermaid
-flowchart LR
-  A[Admin creates accounts] --> T[Team and educator assignment]
-  T --> S[Programme stages]
-  S --> P[Portfolio review]
-  P --> C[Creative project]
-  C --> E[Ecosystem unlock]
-```
-
-The security model is simple: an admin creates users; users never choose their own role; server-side checks and Supabase Row Level Security (RLS) limit each user to the data they are allowed to see.
+- Admin-managed accounts and role-based dashboards
+- Team, institute, and educator assignments
+- Programme-stage tracking and portfolio approvals
+- Creative-project and studio check-in workflows
+- Supabase Row Level Security (RLS)
 
 ## Stack
 
-Next.js · React · TypeScript · Tailwind CSS · Supabase Auth, Postgres, Storage, and RLS · Vercel
+Next.js · React · TypeScript · Tailwind CSS · Supabase (Postgres, Auth, Storage) · Vercel
 
-## Run locally
+## Requirements
 
-1. Install dependencies and create local configuration:
+- Node.js compatible with the project's Next.js version
+- npm
+- Supabase project and environment configuration
 
-   ```bash
-   npm install
-   cp .env.example .env.local
-   ```
+## Local setup
 
-2. Set the Supabase values in `.env.local`. Keep `SUPABASE_SERVICE_ROLE_KEY` server-only and never commit secrets.
+```bash
+git clone https://github.com/pritamexe2k4-cmyk/inclu_dashboard.git
+cd inclu_dashboard
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-3. Apply the SQL migrations in order from `supabase/migrations/`, then start the app:
+Configure Supabase values in `.env.local`. Keep service-role credentials server-side and never commit secrets. Apply SQL migrations in order from `supabase/migrations/`. Open http://localhost:3000.
 
-   ```bash
-   npm run dev
-   ```
-
-Open `http://localhost:3000`.
-
-## Verify
+## Validation
 
 ```bash
 npm exec tsc -- --noEmit --incremental false
@@ -54,4 +41,4 @@ npm run build
 npm run test:release-authz
 ```
 
-More implementation detail is in [docs/README.md](docs/README.md) and [supabase/README.md](supabase/README.md).
+See [docs/README.md](docs/README.md) and [supabase/README.md](supabase/README.md) for implementation and database guidance.
